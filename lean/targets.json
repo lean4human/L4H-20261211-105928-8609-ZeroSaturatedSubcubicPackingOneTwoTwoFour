@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-105928-8609-ZeroSaturatedSubcubicPackingOneTwoTwoFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that every finite simple undirected zero-saturated subcubic graph $G$ with $g_3(G)=4$ admits a $(1,2,2,4)$-packing coloring. In other words, there is a coloring $c\\colon V(G)\\to\\{1,2,3,4\\}$ such that any two distinct vertices of color $i$ are at graph distance strictly greater than $s_i$, where $(s_1,s_2,s_3,s_4)=(1,2,2,4)$. The two labels with threshold two are distinct colors. Color classes may be empty, and the distance between vertices in different connected components is infinite.",
+          "title": "Packing coloring of zero-saturated subcubic graphs at local girth four",
+          "value": "This conjecture asks whether the distance threshold for the fourth color can be raised in the packing bound for the specified class of zero-saturated subcubic graphs."
+        },
+        "zh": {
+          "statement": "证明每个满足 $g_3(G)=4$ 的有限简单无向零饱和次三次图 $G$ 都有 $(1,2,2,4)$-填充染色。也就是说，存在染色 $c\\colon V(G)\\to\\{1,2,3,4\\}$，使任意两个同为颜色 $i$ 的不同顶点之间的图距离严格大于 $s_i$，其中 $(s_1,s_2,s_3,s_4)=(1,2,2,4)$。距离阈值同为二的两个标签是不同的颜色。颜色类可以为空，不同连通分支中的两点距离为无穷大。",
+          "title": "三度顶点的最大局部围长为四的零饱和次三次图的填充染色",
+          "value": "这个猜想询问能否在指定的零饱和次三次图类上提高已知填充染色界中第四种颜色的距离阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ayman El Zein",
+          "Maidoun Mortada"
+        ],
+        "locator": "Table One on page four, first entry in the Conjectured column for zero-saturated subcubic graphs",
+        "path": "README.md",
+        "prior_credit": "El Zein and Mortada list this sequence as a conjecture in Table One. Their first theorem gives the corresponding bound with a smaller separation threshold for the fourth color.",
+        "revision": "93e7d76864c5c6e99f9e89fb75135da8a0d33826",
+        "sha256": "4fe421a16fb765353dc95ebc4798abceabee107d5a867c2c1995486a6632c6bb"
+      },
+      "state": "preparing",
+      "target_digest": "ec8b746278f3593ac44b7761852dfdea0492b29ead3a943ca70c40c00bc0f1a1"
+    }
+  }
 }
