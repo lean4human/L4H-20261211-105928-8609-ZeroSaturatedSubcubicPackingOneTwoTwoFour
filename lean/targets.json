@@ -24,6 +24,30 @@
           "value": "这个猜想询问能否在指定的零饱和次三次图类上提高已知填充染色界中第四种颜色的距离阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "Disconnected graphs, isolated vertices and empty color classes are allowed. Unreachable vertices are at infinite distance, and the girth witness requires at least one degree-three vertex.",
+        "correspondence": {
+          "conclusion": "A four-label coloring gives within-label separation strictly greater than the successive thresholds one, two, two and four for distinct vertices.",
+          "correspondence": "The graph and degree premises express the source class, the two local cycle premises give the exact maximum, and the existential finite-label function and extended distance give the packing coloring.",
+          "definitions": "The introduction defines the graph class, saturation, the packing-coloring condition and the maximum of local girths at degree-three vertices.",
+          "hypotheses": "The graph is finite, simple, undirected, subcubic and zero-saturated. Every degree-three vertex lies on a triangle or four-cycle, and at least one lies on a four-cycle without lying on a triangle.",
+          "reviewer": "site-review-TJL4sjqx9MwqWJ5DcyDNW3FdAkFIAx4aJb5ht4_-0i4",
+          "scope": "The entry applies at maximum local girth exactly four. The graph exception in the Conjectured column qualifies the neighboring five-color entry. Conjecture One and Problem One have distinct scopes.",
+          "source_statement": "The first conjectured sequence for zero saturation in Table One on page four asks whether every graph in that row admits the indicated packing coloring."
+        },
+        "dependencies": "The formulation uses Mathlib simple graphs, finite vertex degrees and extended graph distance. The original definitions and exact table entry fix its mathematical content.",
+        "domains": "The graph ranges over finite vertex sets with simple undirected adjacency. The decidability instances are available for finite graphs and the colors are four distinct labels.",
+        "evidence": {
+          "audit_sha256": "6c69015b1604a5569c6f342a1dffa00a52e067bd00648ac349123bc6cdf62bf8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c504412d4c41562008ab2490f909aed2409b6fcd7a420676216afa23a1dc7f22"
+        },
+        "nonvacuity": "Attaching a leaf to one corner of a four-cycle produces a graph with a single degree-three vertex whose shortest cycle has length four. The graph satisfies every premise.",
+        "preparer": "site-publication-93e7d76864c5c6e99f9e89fb75135da8a0d33826",
+        "reviewer": "site-review-TJL4sjqx9MwqWJ5DcyDNW3FdAkFIAx4aJb5ht4_-0i4",
+        "source_sha256": "4fe421a16fb765353dc95ebc4798abceabee107d5a867c2c1995486a6632c6bb",
+        "target_digest": "ec8b746278f3593ac44b7761852dfdea0492b29ead3a943ca70c40c00bc0f1a1"
+      },
       "source": {
         "authors": [
           "Ayman El Zein",
@@ -35,7 +59,7 @@
         "revision": "93e7d76864c5c6e99f9e89fb75135da8a0d33826",
         "sha256": "4fe421a16fb765353dc95ebc4798abceabee107d5a867c2c1995486a6632c6bb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ec8b746278f3593ac44b7761852dfdea0492b29ead3a943ca70c40c00bc0f1a1"
     }
   }

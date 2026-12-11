@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that every finite simple undirected zero-saturated subcubic graph $G$ with $g_3(G)=4$ admits a $(1,2,2,4)$-packing coloring.",
+      "id": "finite-simple-undirected",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Subcubic means that every vertex has degree at most three.",
+      "id": "subcubic",
+      "lean_fragment": "    (∀ v, G.degree v ≤ 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zero-saturated means that no two vertices of degree three are adjacent.",
+      "id": "zero-saturation",
+      "lean_fragment": "    (∀ u v, G.Adj u v → G.degree u = 3 → G.degree v ≠ 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local girth $g(v)$ is the length of a shortest cycle containing $v$, or $\\infty$ if no cycle contains $v$.",
+      "id": "cycles-defining-local-girth",
+      "lean_fragment": "    let onTriangle : V → Prop := fun v =>\n      ∃ a b : V, G.Adj v a ∧ G.Adj a b ∧ G.Adj b v\n    let onFourCycle : V → Prop := fun v =>\n      ∃ a b c : V,\n        v ≠ b ∧ a ≠ c ∧ G.Adj v a ∧ G.Adj a b ∧ G.Adj b c ∧ G.Adj c v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the displayed definition $g_3(G)=\\max\\{g(v)\\mid d_G(v)=3\\}$ on page three. The equality $g_3(G)=4$ means that every vertex of degree three lies on a triangle or a cycle of length four, and at least one vertex of degree three lies on a cycle of length four and no triangle.",
+      "id": "maximum-upper-bound",
+      "lean_fragment": "    (∀ v, G.degree v = 3 → onTriangle v ∨ onFourCycle v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equality $g_3(G)=4$ means that every vertex of degree three lies on a triangle or a cycle of length four, and at least one vertex of degree three lies on a cycle of length four and no triangle.",
+      "id": "maximum-attained",
+      "lean_fragment": "    (∀ v, G.degree v = 3 → onTriangle v ∨ onFourCycle v) →\n    (∃ v, G.degree v = 3 ∧ ¬ onTriangle v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In other words, there is a coloring $c\\colon V(G)\\to\\{1,2,3,4\\}$ such that any two distinct vertices of color $i$ are at graph distance strictly greater than $s_i$, where $(s_1,s_2,s_3,s_4)=(1,2,2,4)$. The two labels with threshold two are distinct colors.",
+      "id": "ordered-radius-labels",
+      "lean_fragment": "    let radius : Fin 4 → ℕ∞ := fun i =>\n      if i = 0 then 1 else if i = 3 then 4 else 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that any two distinct vertices of color $i$ are at graph distance strictly greater than $s_i$, where $(s_1,s_2,s_3,s_4)=(1,2,2,4)$. The two labels with threshold two are distinct colors. Color classes may be empty, and the distance between vertices in different connected components is infinite.",
+      "id": "packing-distance",
+      "lean_fragment": "    ∃ color : V → Fin 4,\n      ∀ u v, u ≠ v → color u = color v → radius (color u) < G.edist u v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-93e7d76864c5c6e99f9e89fb75135da8a0d33826",
+  "reading": {
+    "en": {
+      "contribution": "The formalization gives the positive universal packing statement. It expresses exact local girth through two explicit cycle conditions and uses four labeled colors with strict separation within each color class.",
+      "credit": "Ayman El Zein and Maidoun Mortada posed this conjecture in Table One of their 2026 preprint. Their first theorem establishes the corresponding four-color result with a fourth-color threshold of three.",
+      "motivation": "The known four-color packing bound uses a threshold of three for the fourth color. The conjecture asks whether this threshold can be raised to four for zero-saturated subcubic graphs whose maximum local girth at degree-three vertices is four.",
+      "statement": "Show that every finite simple undirected zero-saturated subcubic graph $G$ with $g_3(G)=4$ admits a $(1,2,2,4)$-packing coloring. In other words, there is a coloring $c\\colon V(G)\\to\\{1,2,3,4\\}$ such that any two distinct vertices of color $i$ are at graph distance strictly greater than $s_i$, where $(s_1,s_2,s_3,s_4)=(1,2,2,4)$. The two labels with threshold two are distinct colors. Color classes may be empty, and the distance between vertices in different connected components is infinite.",
+      "title": "Packing coloring of zero-saturated subcubic graphs at local girth four"
+    },
+    "zh": {
+      "contribution": "形式化保留了原文的正向全称命题，用两个明确的环条件表达最大局部围长恰为四，并把四色分别标记，要求每个颜色类中不同顶点之间的距离严格超过对应阈值。",
+      "credit": "Ayman El Zein 与 Maidoun Mortada 在二〇二六年预印本第一版的表一提出这一猜想。他们在定理一中证明了第四种颜色的距离阈值为三的对应结论。",
+      "motivation": "已知三度顶点的最大局部围长为四的零饱和次三次图可用四种颜色作填充染色。这个猜想询问第四种颜色的阈值能否从三提高到四，使同为第四种颜色的不同顶点相距严格大于四。",
+      "statement": "证明每个满足 $g_3(G)=4$ 的有限简单无向零饱和次三次图 $G$ 都有 $(1,2,2,4)$-填充染色。也就是说，存在染色 $c\\colon V(G)\\to\\{1,2,3,4\\}$，使任意两个同为颜色 $i$ 的不同顶点之间的图距离严格大于 $s_i$，其中 $(s_1,s_2,s_3,s_4)=(1,2,2,4)$。距离阈值同为二的两个标签是不同的颜色。颜色类可以为空，不同连通分支中的两点距离为无穷大。",
+      "title": "三度顶点的最大局部围长为四的零饱和次三次图的填充染色"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-105928-8609-ZeroSaturatedSubcubicPackingOneTwoTwoFour",
+  "review_scope": {
+    "boundary_cases": "Disconnected graphs, isolated vertices and empty color classes are allowed. Unreachable vertices are at infinite distance, and the girth witness requires at least one degree-three vertex.",
+    "correspondence": {
+      "conclusion": "A four-label coloring gives within-label separation strictly greater than the successive thresholds one, two, two and four for distinct vertices.",
+      "correspondence": "The graph and degree premises express the source class, the two local cycle premises give the exact maximum, and the existential finite-label function and extended distance give the packing coloring.",
+      "definitions": "The introduction defines the graph class, saturation, the packing-coloring condition and the maximum of local girths at degree-three vertices.",
+      "hypotheses": "The graph is finite, simple, undirected, subcubic and zero-saturated. Every degree-three vertex lies on a triangle or four-cycle, and at least one lies on a four-cycle without lying on a triangle.",
+      "reviewer": "site-review-TJL4sjqx9MwqWJ5DcyDNW3FdAkFIAx4aJb5ht4_-0i4",
+      "scope": "The entry applies at maximum local girth exactly four. The graph exception in the Conjectured column qualifies the neighboring five-color entry. Conjecture One and Problem One have distinct scopes.",
+      "source_statement": "The first conjectured sequence for zero saturation in Table One on page four asks whether every graph in that row admits the indicated packing coloring."
+    },
+    "dependencies": "The formulation uses Mathlib simple graphs, finite vertex degrees and extended graph distance. The original definitions and exact table entry fix its mathematical content.",
+    "domains": "The graph ranges over finite vertex sets with simple undirected adjacency. The decidability instances are available for finite graphs and the colors are four distinct labels.",
+    "nonvacuity": "Attaching a leaf to one corner of a four-cycle produces a graph with a single degree-three vertex whose shortest cycle has length four. The graph satisfies every premise.",
+    "preparer": "site-publication-93e7d76864c5c6e99f9e89fb75135da8a0d33826",
+    "reviewer": "site-review-TJL4sjqx9MwqWJ5DcyDNW3FdAkFIAx4aJb5ht4_-0i4",
+    "source_sha256": "4fe421a16fb765353dc95ebc4798abceabee107d5a867c2c1995486a6632c6bb",
+    "target_digest": "ec8b746278f3593ac44b7761852dfdea0492b29ead3a943ca70c40c00bc0f1a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ayman El Zein",
+      "Maidoun Mortada"
+    ],
+    "locator": "Table One on page four, first entry in the Conjectured column for zero-saturated subcubic graphs",
+    "path": "README.md",
+    "prior_credit": "El Zein and Mortada list this sequence as a conjecture in Table One. Their first theorem gives the corresponding bound with a smaller separation threshold for the fourth color.",
+    "revision": "93e7d76864c5c6e99f9e89fb75135da8a0d33826",
+    "sha256": "4fe421a16fb765353dc95ebc4798abceabee107d5a867c2c1995486a6632c6bb"
+  },
+  "source_digest": "4fe421a16fb765353dc95ebc4798abceabee107d5a867c2c1995486a6632c6bb",
+  "sources": {
+    "README.md": {
+      "sha256": "4fe421a16fb765353dc95ebc4798abceabee107d5a867c2c1995486a6632c6bb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n    let onTriangle : V → Prop := fun v =>\n      ∃ a b : V, G.Adj v a ∧ G.Adj a b ∧ G.Adj b v\n    let onFourCycle : V → Prop := fun v =>\n      ∃ a b c : V,\n        v ≠ b ∧ a ≠ c ∧ G.Adj v a ∧ G.Adj a b ∧ G.Adj b c ∧ G.Adj c v\n    let radius : Fin 4 → ℕ∞ := fun i =>\n      if i = 0 then 1 else if i = 3 then 4 else 2\n    (∀ v, G.degree v ≤ 3) →\n    (∀ u v, G.Adj u v → G.degree u = 3 → G.degree v ≠ 3) →\n    (∀ v, G.degree v = 3 → onTriangle v ∨ onFourCycle v) →\n    (∃ v, G.degree v = 3 ∧ ¬ onTriangle v) →\n    ∃ color : V → Fin 4,\n      ∀ u v, u ≠ v → color u = color v → radius (color u) < G.edist u v\n",
+    "state": "preparing",
+    "target_digest": "ec8b746278f3593ac44b7761852dfdea0492b29ead3a943ca70c40c00bc0f1a1"
+  },
+  "target_id": "proposition"
+}
