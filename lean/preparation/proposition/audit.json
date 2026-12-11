@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain allows isolated vertices and disconnected graphs. The degree-three witness excludes the empty graph.",
+      "clause": "finite-simple-undirected",
+      "conclusion": "The positive proposition promises a coloring whenever the graph satisfies the subsequent mathematical premises.",
+      "definitions": "SimpleGraph uses symmetric irreflexive adjacency, giving an undirected graph without loops or parallel edges.",
+      "dependencies": "Mathlib provides the finite vertex domain and the symmetric irreflexive adjacency relation.",
+      "hypotheses": "Fintype gives a finite enumeration. Classical instances supply equality and adjacency decidability for each finite graph.",
+      "nonvacuity": "A four-cycle with a pendant leaf provides a finite simple graph in the class.",
+      "quantifiers": "The target first quantifies a finite vertex type and then ranges over every simple graph on it.",
+      "scope_and_credit": "Page two supplies the graph conventions. Page four places the universal coloring conjecture in the first zero-saturation entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Leaves and isolated vertices are allowed. A graph with any degree exceeding three fails this premise.",
+      "clause": "subcubic",
+      "conclusion": "The bound is a premise of the universal coloring assertion and leaves the color choice to the conclusion.",
+      "definitions": "Vertex degree counts neighbors. A pointwise upper bound of three gives the maximum-degree bound.",
+      "dependencies": "The finite graph and decidable adjacency supply the neighbor relation used by Mathlib vertex degree.",
+      "hypotheses": "Each degree may be zero, one, two or three when the degree bound is applied.",
+      "nonvacuity": "Every vertex of a four-cycle with one attached leaf has degree at most three.",
+      "quantifiers": "The degree bound ranges over all vertices of the chosen graph, including isolated ones.",
+      "scope_and_credit": "The frozen bound is the pointwise form of the maximum-degree definition on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pendant neighbor of a degree-three vertex is permitted under the primary saturation definition.",
+      "clause": "zero-saturation",
+      "conclusion": "The forbidden adjacency restricts the graph class for which the packing conclusion is asserted.",
+      "definitions": "The pairwise condition gives each degree-three vertex exactly zero degree-three neighbors.",
+      "dependencies": "The argument uses symmetric adjacency and the same Mathlib degree used for the subcubic bound.",
+      "hypotheses": "The saturation premise concerns adjacencies incident to degree-three vertices and allows their neighbors to be leaves.",
+      "nonvacuity": "A four-cycle with a pendant leaf has exactly one degree-three vertex and satisfies zero saturation.",
+      "quantifiers": "For each ordered pair, adjacency and degree three at the first endpoint force the second endpoint to have another degree.",
+      "scope_and_credit": "The abstract and the primary definition on page two count degree-three neighbors. The ensuing degree-two paraphrase would exclude allowed leaves.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex on no cycle has infinite local girth and satisfies neither of the two cycle predicates.",
+      "clause": "cycles-defining-local-girth",
+      "conclusion": "A triangle gives local girth three. A four-cycle through a vertex outside all triangles gives local girth four.",
+      "definitions": "Irreflexive adjacency gives distinct consecutive vertices. The two extra inequalities separate opposite vertices in a four-cycle.",
+      "dependencies": "The predicates use adjacency and equality. Every cycle in a simple graph has length at least three.",
+      "hypotheses": "The cycle relations use edges in the same simple graph and allow chords in a four-cycle.",
+      "nonvacuity": "The degree-three corner of a four-cycle with a pendant leaf satisfies the four-cycle predicate.",
+      "quantifiers": "At each vertex, the triangle and four-cycle predicates existentially choose the other vertices of a cycle.",
+      "scope_and_credit": "Page three defines local girth by a shortest cycle through the vertex and assigns infinity to vertices on no cycle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree-three vertices on triangles satisfy the bound. A degree-three vertex on no cycle fails it.",
+      "clause": "maximum-upper-bound",
+      "conclusion": "This upper bound forms one of the two premises that express the required exact value of four.",
+      "definitions": "The displayed parameter takes the maximum of local girths at degree-three vertices.",
+      "dependencies": "The bound uses the two cycle predicates and the minimum cycle length of three in a simple graph.",
+      "hypotheses": "The universal cycle requirement bounds the local girth of every degree-three vertex by four.",
+      "nonvacuity": "The sole degree-three vertex of a four-cycle with a pendant leaf satisfies the four-cycle disjunct.",
+      "quantifiers": "Every degree-three vertex must satisfy the disjunction of the triangle and four-cycle predicates.",
+      "scope_and_credit": "The displayed maximum on page three agrees with the per-vertex use of the bound in the proof on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness excludes graphs without degree-three vertices and graphs whose degree-three vertices all lie on triangles.",
+      "clause": "maximum-attained",
+      "conclusion": "The witness fixes the exact girth class for the coloring assertion in the table.",
+      "definitions": "The disjunction supplies a four-cycle through the witness, whose shortest cycle therefore has length four.",
+      "dependencies": "This reading uses the two cycle predicates, the preceding universal bound and the finite vertex set.",
+      "hypotheses": "The witness and the universal bound together require a maximum attained at four.",
+      "nonvacuity": "A pendant leaf on a four-cycle creates a degree-three corner that belongs to no triangle.",
+      "quantifiers": "One degree-three vertex outside all triangles must exist. The preceding universal premise applies to that vertex.",
+      "scope_and_credit": "Table One gives the exact value four. Theorem One uses a wider upper-bound class for its separate coloring results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two middle indices stay distinct even though both have threshold two.",
+      "clause": "ordered-radius-labels",
+      "conclusion": "Equal values of the coloring function trigger the threshold for that label in the conclusion.",
+      "definitions": "Lean indices zero through three correspond in order to the four displayed labels with thresholds one, two, two and four.",
+      "dependencies": "Finite indices encode labels and extended natural numbers encode thresholds for comparison with graph distance.",
+      "hypotheses": "The radius assignment is constant across graphs and imposes no additional graph hypothesis.",
+      "nonvacuity": "The codomain has four labels, and the coloring can leave one or more unused.",
+      "quantifiers": "The radius function assigns a threshold to each of the four finite color indices.",
+      "scope_and_credit": "The ordered sequence is the first conjectured sequence in the zero-saturation entry of Table One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs in distinct components satisfy every finite threshold. Fibers may be empty and the diagonal imposes no obligation.",
+      "clause": "packing-distance",
+      "conclusion": "The threshold must be strictly less than the extended distance. Equality with the threshold fails the condition.",
+      "definitions": "The fibers of the coloring are its color classes. Extended graph distance is the shortest path length with infinity for unreachable pairs.",
+      "dependencies": "This clause uses Mathlib extended graph distance and the preceding assignment of finite thresholds to labels.",
+      "hypotheses": "The distance condition applies exactly when the two vertices differ and have the same color label.",
+      "nonvacuity": "On a four-cycle with a pendant leaf, one can put label one on the larger bipartition side and assign distinct labels to the other two vertices.",
+      "quantifiers": "One coloring must exist after the graph and its premises are fixed and must satisfy the implication for every ordered vertex pair.",
+      "scope_and_credit": "The packing definition is on page two and the positive conjecture is on page four. The fixed disproof of Conjecture Three concerns a different graph class and sequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c504412d4c41562008ab2490f909aed2409b6fcd7a420676216afa23a1dc7f22",
+  "repository": "lean4human/L4H-20261211-105928-8609-ZeroSaturatedSubcubicPackingOneTwoTwoFour",
+  "reviewer_operation": "site-review-TJL4sjqx9MwqWJ5DcyDNW3FdAkFIAx4aJb5ht4_-0i4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages two and three give the graph conventions, saturation and packing definitions, and the displayed maximum of vertex local girths. Table One on page four puts the sequence with fourth threshold four in the Conjectured column for zero saturation and maximum local girth exactly four. The graph exception belongs to the next sequence. Theorem One on page six gives the sequence with fourth threshold three. The printed Conjecture Three on page twenty-seven poses a different saturation and sequence. The frozen clauses cover the full positive proposition, including both local girth premises and the strict same-color distance condition for all distinct vertices.",
+  "source_digest": "4fe421a16fb765353dc95ebc4798abceabee107d5a867c2c1995486a6632c6bb",
+  "target_id": "proposition"
+}
